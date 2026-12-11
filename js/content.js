@@ -378,8 +378,353 @@ fr: {
         "Cette expérience a renforcé mes compétences en gestion de projet, coordination internationale, communication interne et pilotage d’initiatives digitales à grande échelle."
     }
 
-  }
+  },
 
+  "mea-moves": {
+
+  hero: {
+    eyebrow: "Étude de cas",
+    title: "MEA Moves Challenge",
+    subtitle:
+      "Engagement collaborateur & coordination internationale",
+    intro:
+      "Coordination d’un challenge sportif visant à promouvoir l’activité physique, le bien-être et l’engagement des collaborateurs de Stellantis Middle East & Africa."
+  },
+
+  overview: {
+    client: "Stellantis",
+    role: "Coordination de projet et communication interne",
+    duration: "2025 – 2026",
+    region: "Middle East & Africa",
+    languages: [
+      "Français",
+      "Anglais"
+    ],
+
+    tools: [
+      "Canva",
+      "PowerPoint",
+      "Microsoft Teams",
+      "Excel"
+    ]
+  },
+
+  context: {
+    title: "Contexte",
+    text:
+      "Dans le cadre des initiatives Wellbeing de Stellantis Middle East & Africa, le MEA Moves Challenge a été déployé afin d’encourager les collaborateurs à adopter un mode de vie plus actif. Ce projet s’inscrit dans une démarche de promotion de la santé et du bien-être au travail, à travers une initiative collective à dimension internationale."
+  },
+
+  objectives: {
+    title: "Objectifs",
+    items: [
+      "Promouvoir l’activité physique auprès des collaborateurs.",
+      "Renforcer l’engagement autour des initiatives Wellbeing.",
+      "Mobiliser les différentes entités de la région MEA.",
+      "Mesurer la participation et les performances du challenge."
+    ]
+  },
+
+  
+editions: {
+  title: "Les éditions du challenge",
+  intro:
+    "Trois éditions, trois expériences et une démarche d’amélioration continue pour renforcer l’engagement des collaborateurs à l’échelle internationale.",
+
+  items: [
+
+    /* 3ÈME ÉDITION */
+
+    {
+      id: "edition-03",
+      number: "03",
+      title: "MEA Moves — 3ème édition",
+      subtitle: "Mobiliser et fédérer les collaborateurs",
+      date: "Janvier – février 2025",
+      platform: "SquadEasy",
+      description:
+        "Inscrite dans le programme Wellbeing de Stellantis, cette troisième édition avait pour ambition de promouvoir l’activité physique, de renforcer la cohésion des équipes et de développer le sentiment d’appartenance à la région Middle East & Africa. Le challenge s’appuyait sur une expérience digitale combinant activités physiques, missions collectives et interactions sociales.",
+      objectives: [
+        "Encourager la pratique régulière d’une activité physique.",
+        "Renforcer la cohésion entre les collaborateurs.",
+        "Favoriser l’engagement autour des initiatives Wellbeing."
+      ],
+      
+      contributions: [
+        {
+          title: "Coordination opérationnelle",
+          description:
+            "Contribution à la coordination du déploiement du challenge à l’échelle régionale et suivi des échanges avec les différentes parties prenantes."
+        },
+        {
+          title: "Communication visuelle",
+          description:
+            "Conception d’affiches et de supports digitaux destinés à promouvoir le challenge et à mobiliser les collaborateurs."
+        },
+        {
+          title: "Information et accompagnement",
+          description:
+            "Participation à l’organisation de webinaires d’information pour présenter le challenge, ses modalités et son fonctionnement."
+        },
+        {
+          title: "Animation et engagement",
+          description:
+            "Création de contenus visant à maintenir l’engagement des collaborateurs tout au long du challenge."
+        },
+        {
+          title: "Reporting et analyse de performance",
+          description:
+            "Suivi des indicateurs de participation, analyse des résultats et exploitation des retours collaborateurs afin d’identifier des axes d’amélioration."
+        }
+      ],
+
+      kpis: [
+        {
+          value: "1 426",
+          label: "Participants intégrés à une équipe"
+        },
+        {
+          value: "17 %",
+          label: "Taux de participation régional"
+        },
+        {
+          value: "90 %",
+          label: "Des répondants constatent une meilleure cohésion"
+        },
+        {
+          value: "91 %",
+          label: "Des répondants déclarent être de meilleure humeur"
+        }
+      ],
+      reflection:
+        "Les résultats et les retours des collaborateurs ont permis d’identifier de nouveaux besoins fonctionnels et des pistes d’amélioration pour les prochaines éditions du challenge."
+    },
+
+
+    /* 4ÈME ÉDITION */
+
+    {
+      id: "edition-04",
+      number: "04",
+      title: "Green Steps Mission",
+      subtitle: "Allier activité physique et engagement environnemental",
+      date: "6 octobre – 2 novembre 2025",
+      platform: "United Heroes",
+      description:
+        "Cette quatrième édition marque une évolution majeure du programme MEA Moves avec la transition vers une nouvelle plateforme digitale, United Heroes. À travers la thématique Green Steps Mission, le challenge associait activité physique, cohésion collective et actions environnementales afin d’encourager des habitudes plus saines et durables.",
+      objectives: [
+        "Accompagner les collaborateurs dans l’adoption d’une nouvelle application.",
+        "Renforcer l’engagement grâce à des contenus interactifs.",
+        "Associer le bien-être individuel à des actions environnementales collectives.",
+        "Faciliter le déploiement régional et local du challenge."
+      ],
+
+      contributions: [
+        {
+          title: "Coordination du déploiement régional",
+          description:
+            "Participation à la coordination du challenge et à la mobilisation des différentes entités de la région Middle East & Africa."
+        },
+        {
+          title: "Accompagnement au changement",
+          description:
+            "Accompagnement des collaborateurs dans la transition de SquadEasy vers United Heroes et dans la prise en main de la nouvelle plateforme."
+        },
+        {
+          title: "Webinaires et onboarding",
+          description:
+            "Coordination de sessions d’information et d’onboarding afin de présenter les fonctionnalités de l’application, les modalités d’inscription et le fonctionnement du challenge."
+        },
+        {
+          title: "Communication visuelle",
+          description:
+            "Conception d’affiches et de supports de communication digitale en cohérence avec l’identité visuelle et la thématique Green Steps Mission."
+        },
+        {
+          title: "Création de contenus interactifs",
+          description:
+            "Conception de quiz thématiques associant sensibilisation, engagement environnemental et animation du challenge."
+        },
+        {
+          title: "Pilotage des indicateurs de performance",
+          description:
+            "Suivi des KPI, analyse de la participation et des retours utilisateurs afin d’évaluer le déploiement de la nouvelle plateforme et d’identifier des pistes d’optimisation."
+        }
+      ],
+
+      kpis: [
+        {
+          value: "2 380",
+          label: "Utilisateurs inscrits sur la plateforme"
+        },
+        {
+          value: "870",
+          label: "Participants intégrés à une équipe"
+        },
+        {
+          value: "94 %",
+          label: "Des répondants souhaitent une nouvelle édition"
+        },
+        {
+          value: "4/5",
+          label: "Note moyenne du challenge"
+        }
+      ],
+      reflection:
+        "Le changement de plateforme a mis en évidence l’importance de l’accompagnement utilisateur et de la simplicité du parcours d’inscription. Malgré une baisse de la participation globale, les formats interactifs ont enregistré une progression de leurs taux d’engagement. Ces enseignements ont nourri la préparation de la cinquième édition."
+    },
+
+
+    /* 5ÈME ÉDITION */
+
+    {
+      id: "edition-05",
+      number: "05",
+      title: "MEA Moves Cup",
+      subtitle: "Une expérience digitale inspirée du football",
+      date: "5 – 28 juin 2026",
+      platform: "United Heroes",
+      description:
+        "Inspirée de la Coupe du monde de football, cette cinquième édition proposait une expérience immersive associant sport, culture et engagement collectif. À travers un parcours virtuel composé de huit étapes, les collaborateurs étaient invités à découvrir différents pays tout en contribuant à un objectif commun. La structure des équipes a également été repensée afin de simplifier l’inscription et de renforcer la cohésion au sein des entités.",
+      objectives: [
+        "Simplifier le parcours d’inscription des collaborateurs.",
+        "Renforcer l’engagement à travers la gamification.",
+        "Développer une expérience digitale autour du sport et de la diversité culturelle.",
+        "Renforcer l’animation locale grâce à un réseau d’ambassadeurs.",
+        "Favoriser la cohésion entre les équipes et les entités."
+      ],
+
+      contributions: [
+        {
+          title: "Conception de l’expérience digitale",
+          description:
+            "Contribution à l’élaboration d’un challenge gamifié inspiré de la Coupe du monde de football, associant activité physique, découverte culturelle et engagement collectif."
+        },
+        {
+          title: "Direction créative et communication visuelle",
+          description:
+            "Conception d’affiches et de visuels digitaux adaptés à l’univers sportif et à l’identité de la MEA Moves Cup."
+        },
+        {
+          title: "Coordination internationale",
+          description:
+            "Contribution à la coordination des équipes et des parties prenantes impliquées dans le déploiement régional du challenge."
+        },
+        {
+          title: "Webinaires et accompagnement utilisateur",
+          description:
+            "Présentation du fonctionnement du challenge et accompagnement des collaborateurs dans leur parcours d’inscription et de participation sur United Heroes."
+        },
+        {
+          title: "Gamification et contenus interactifs",
+          description:
+            "Conception de quiz liés au football, à la découverte culturelle et aux différentes étapes du parcours virtuel."
+        },
+        {
+          title: "Reporting et amélioration continue",
+          description:
+            "Suivi des indicateurs de performance et exploitation des enseignements des précédentes éditions afin d’optimiser l’expérience collaborateur."
+        }
+      ],
+
+      kpis: [
+        {
+          value: "3 M",
+          label: "Objectif collectif de points"
+        },
+        {
+          value: "8",
+          label: "Étapes du parcours virtuel"
+        },
+        {
+          value: "24",
+          label: "Jours de challenge"
+        }
+      ],
+      reflection:
+        "La conception de cette édition s’appuie sur les retours d’expérience des précédents challenges, notamment pour améliorer le parcours utilisateur, structurer les équipes et renforcer la mobilisation locale."
+    }
+
+  ]
+},
+
+  role: {
+    title: "Mon rôle",
+    cards: [
+      {
+        title: "Coordination de projet",
+        description:
+          "Participation à la coordination des différentes éditions du challenge, suivi du déploiement et échanges avec les parties prenantes."
+      },
+
+      {
+        title: "Communication interne",
+        description:
+          "Contribution à la communication autour du challenge afin de favoriser les inscriptions et la mobilisation des collaborateurs."
+      },
+
+      {
+        title: "Création de contenus",
+        description:
+          "Conception de supports de communication destinés à promouvoir le challenge et à accompagner son déroulement."
+      },
+
+      {
+        title: "Reporting et analyse",
+        description:
+          "Suivi des inscriptions, des participations et des indicateurs de performance afin d’évaluer l’engagement des collaborateurs."
+      }
+
+    ]
+  },
+
+  result: {
+    title: "Résultat",
+    text:
+      "Le challenge a enregistré 2 003 inscriptions et 490 participants actifs, témoignant de la mobilisation des collaborateurs autour d’une initiative collective de santé et de bien-être."
+  },
+
+  kpis: {
+    title: "Chiffres clés",
+    items: [
+      {
+        value: "2 003",
+        label: "Collaborateurs inscrits"
+      },
+      {
+        value: "490",
+        label: "Participants actifs"
+      }
+
+    ]
+  },
+
+  challenges: {
+    title: "Défis",
+    items: [
+      {
+        problem:
+          "Mobiliser des collaborateurs répartis dans différentes entités de la région MEA.",
+        solution:
+          "Coordination de la communication et diffusion de supports adaptés au contexte international."
+      },
+
+      {
+        problem:
+          "Maintenir l’engagement des collaborateurs tout au long du challenge.",
+        solution:
+          "Animation de la communication et suivi régulier des indicateurs de participation."
+      }
+
+    ]
+  },
+
+  reflection: {
+    title: "Ce que cette expérience m’a appris",
+    text:
+      "Ce projet m’a permis de développer mes compétences en coordination internationale, en communication engageante et en analyse de performance, tout en approfondissant ma compréhension des enjeux liés à l’engagement collaborateur."
+  }
+}
 }
   },
 

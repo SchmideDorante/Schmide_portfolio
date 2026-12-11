@@ -85,13 +85,37 @@ const PROJECTS = {
     accent: "#d77832",
 
     heroImage:
-      "assets/img/projects/mea-moves/hero.jpg",
+      "assets/img/projects/mea-moves/edition-03/logo.webp",
 
     gallery: [
       "assets/img/projects/mea-moves/gallery-01.jpg",
       "assets/img/projects/mea-moves/gallery-02.jpg",
       "assets/img/projects/mea-moves/gallery-03.jpg"
-    ]
+    ],
+
+    editions: {
+      "edition-03": {
+        logo: "assets/img/projects/mea-moves/edition-03/logo.webp",
+        posters: [],
+        digitalVisuals: [],
+        video: null
+      },
+
+      "edition-04": {
+        logo: null,
+        posters: [],
+        digitalVisuals: [],
+        video: "https://youtu.be/f6sOQW2zdIA"
+      },
+
+      "edition-05": {
+        logo: "assets/img/projects/mea-moves/edition-05/logo.webp",
+        posters: [],
+        digitalVisuals: [],
+        video: "https://youtu.be/DHe_vtH2LZQ"
+      }
+
+    }
   },
 
   "zen-break": {

@@ -127,8 +127,9 @@ const ui = UI[currentLang] || UI.fr;
     ${renderGallery(technicalData.gallery, textData.hero.title)}
     ${renderKpis(textData.kpis)}
     ${renderChallenges(textData.challenges)}
+    ${renderEditions(textData.editions, technicalData.editions)}
     ${renderReflection(textData.reflection)}
-    ${renderRelatedProjects(projectId, technicalData)}
+    ${renderRelatedProjects(projectId)}
   `;
 
 
@@ -751,93 +752,417 @@ const ui = UI[currentLang] || UI.fr;
     `;
   }
 
-function renderRelatedProjects(projectId, project) {
-  if (!project?.group) return "";
+/*ÉDITIONS DU PROJET*/
 
-  const related = Object.entries(PROJECTS)
-    .filter(([id, item]) => {
-      return (
-        id !== projectId &&
-        item.group === project.group
-      );
-    });
+function renderEditions(section, media = {}) {
+
+  if (!Array.isArray(section?.items) || !section.items.length) {
+    return "";
+  }
+
+  const labels = {
+    fr: {
+      title: "Les différentes éditions",
+      objectives: "Objectifs",
+      contributions: "Mes contributions",
+      kpis: "Chiffres clés",
+      posters: "Affiches",
+      visuals: "Visuels digitaux",
+      video: "Vidéo récapitulative"
+    },
+
+    en: {
+      title: "Challenge editions",
+      objectives: "Objectives",
+      contributions: "My contributions",
+      kpis: "Key figures",
+      posters: "Posters",
+      visuals: "Digital visuals",
+      video: "Recap video"
+    },
+
+    kr: {
+      title: "챌린지 에디션",
+      objectives: "목표",
+      contributions: "주요 기여",
+      kpis: "주요 성과",
+      posters: "포스터",
+      visuals: "디지털 콘텐츠",
+      video: "하이라이트 영상"
+    }
+  };
+
+  const label = labels[currentLang] || labels.fr;
+
+  return `
+    <section class="case-section case-editions">
+
+      <div class="container">
+
+        <h2 class="case-section-title">
+          ${escapeHtml(section.title || label.title)}
+        </h2>
+
+        ${section.items.map((edition) => {
+
+          const assets = media?.[edition.id] || {};
+
+          return `
+            <article class="case-edition" id="${escapeAttr(edition.id)}">
+
+              <div class="case-edition-header">
+
+                <div>
+
+                  <span class="case-edition-number">
+                    ${escapeHtml(edition.number)}
+                  </span>
+
+                  <h3 class="case-edition-title">
+                    ${escapeHtml(edition.title)}
+                  </h3>
+
+                  <p class="case-edition-subtitle">
+                    ${escapeHtml(edition.subtitle)}
+                  </p>
+
+                  <div class="case-edition-meta">
+
+                    ${edition.date ? `
+                      <span>${escapeHtml(edition.date)}</span>
+                    ` : ""}
+
+                    ${edition.platform ? `
+                      <span>${escapeHtml(edition.platform)}</span>
+                    ` : ""}
+
+                  </div>
+
+                </div>
+
+                ${assets.logo ? `
+                  <div class="case-edition-logo">
+                    <img
+                      src="${escapeAttr(assets.logo)}"
+                      alt="${escapeAttr(edition.title)}"
+                      loading="lazy">
+                  </div>
+                ` : ""}
+
+              </div>
+
+              ${edition.description ? `
+                <p class="case-edition-description">
+                  ${escapeHtml(edition.description)}
+                </p>
+              ` : ""}
+
+              ${renderEditionList(
+                label.objectives,
+                edition.objectives
+              )}
+
+              ${renderEditionList(
+                label.contributions,
+                edition.contributions
+              )}
+
+              ${Array.isArray(edition.kpis) && edition.kpis.length ? `
+                <div class="case-edition-block">
+
+                  <h4>${escapeHtml(label.kpis)}</h4>
+
+                  <div class="case-edition-kpis">
+
+                    ${edition.kpis.map((kpi) => `
+                      <div class="case-edition-kpi">
+
+                        <strong>
+                          ${escapeHtml(kpi.value)}
+                        </strong>
+
+                        <span>
+                          ${escapeHtml(kpi.label)}
+                        </span>
+
+                      </div>
+                    `).join("")}
+
+                  </div>
+
+                </div>
+              ` : ""}
+
+              ${renderEditionImages(
+                label.posters,
+                assets.posters
+              )}
+
+              ${renderEditionImages(
+                label.visuals,
+                assets.digitalVisuals
+              )}
+
+              ${renderEditionVideo(
+                assets.video,
+                label.video
+              )}
+
+              ${edition.reflection ? `
+                <p class="case-edition-reflection">
+                  ${escapeHtml(edition.reflection)}
+                </p>
+              ` : ""}
+
+            </article>
+          `;
+
+        }).join("")}
+
+      </div>
+
+    </section>
+  `;
+}
+
+function renderEditionList(title, items) {
+
+  if (!Array.isArray(items) || !items.length) {
+    return "";
+  }
+
+  return `
+    <div class="case-edition-block">
+
+      <h4>${escapeHtml(title)}</h4>
+
+      <ul class="case-edition-list">
+
+        ${items.map((item) => `
+          <li>${escapeHtml(item)}</li>
+        `).join("")}
+
+      </ul>
+
+    </div>
+  `;
+}
+
+function renderEditionImages(title, images) {
+
+  if (!Array.isArray(images) || !images.length) {
+    return "";
+  }
+
+  return `
+    <div class="case-edition-block">
+
+      <h4>${escapeHtml(title)}</h4>
+
+      <div class="case-edition-media-grid">
+
+        ${images.map((image, index) => `
+          <figure class="case-edition-media">
+
+            <img
+              src="${escapeAttr(image)}"
+              alt="${escapeAttr(title)} ${index + 1}"
+              loading="lazy">
+
+          </figure>
+        `).join("")}
+
+      </div>
+
+    </div>
+  `;
+}
+
+function renderEditionVideo(video, title) {
+
+  if (typeof video !== "string" || !video.trim()) {
+    return "";
+  }
+
+  let videoId = "";
+
+  try {
+
+    const url = new URL(video);
+
+    if (url.hostname === "youtu.be") {
+
+      videoId = url.pathname.split("/")[1];
+
+    } else if (
+      ["youtube.com", "www.youtube.com", "m.youtube.com"]
+        .includes(url.hostname)
+    ) {
+
+      videoId =
+        url.searchParams.get("v") ||
+        url.pathname.split("/")[2];
+
+    }
+
+  } catch {
+    return "";
+  }
+
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId || "")) {
+    return "";
+  }
+
+  return `
+    <div class="case-edition-block">
+
+      <h4>${escapeHtml(title)}</h4>
+
+      <div class="case-edition-video">
+
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${videoId}"
+          title="${escapeAttr(title)}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+    </div>
+  `;
+}
+
+
+  /*PROJETS ASSOCIÉS*/
+
+function renderRelatedProjects(projectId) {
+
+  const currentProject = PROJECT_META.find(
+    (item) => item.id === projectId
+  );
+
+  if (!currentProject?.group) return "";
+
+  const related = PROJECT_META.filter(
+    (item) =>
+      item.id !== projectId &&
+      item.group === currentProject.group
+  );
 
   if (!related.length) return "";
 
+  const labels = {
+    fr: {
+      eyebrow: "Projets associés",
+      title: "Découvrir les projets menés chez Stellantis",
+      link: "Découvrir le projet →"
+    },
+
+    en: {
+      eyebrow: "Related projects",
+      title: "Explore projects delivered at Stellantis",
+      link: "Explore project →"
+    },
+
+    kr: {
+      eyebrow: "관련 프로젝트",
+      title: "Stellantis에서 진행한 프로젝트",
+      link: "프로젝트 보기 →"
+    }
+  };
+
+  const label = labels[currentLang] || labels.fr;
+
+  const cards = related.map((item) => {
+
+    const index = PROJECT_META.findIndex(
+      (meta) => meta.id === item.id
+    );
+
+    const cardText =
+      CONTENT?.[currentLang]?.projectsPage?.list?.[index] ||
+      CONTENT?.fr?.projectsPage?.list?.[index];
+
+    const details =
+      CONTENT?.[currentLang]?.projectDetails?.[item.id] ||
+      CONTENT?.fr?.projectDetails?.[item.id];
+
+    if (!cardText) return "";
+
+    const title =
+      details?.hero?.title || cardText.title;
+
+    const description =
+      details?.hero?.subtitle || cardText.desc;
+
+    return `
+      <a
+        href="case-study.html?id=${encodeURIComponent(item.id)}"
+        class="case-related-card">
+
+        <div class="case-related-media">
+
+          <img
+            src="${escapeAttr(item.thumbnail)}"
+            alt="${escapeAttr(title)}"
+            loading="lazy">
+
+        </div>
+
+        <div class="case-related-content">
+
+          <span class="case-related-eyebrow">
+            ${escapeHtml(cardText.company)}
+          </span>
+
+          <h3>
+            ${escapeHtml(title)}
+          </h3>
+
+          <p>
+            ${escapeHtml(description)}
+          </p>
+
+          <span class="case-related-link">
+            ${escapeHtml(label.link)}
+          </span>
+
+        </div>
+
+      </a>
+    `;
+
+  }).join("");
+
+  if (!cards) return "";
+
   return `
     <section class="case-section case-related-section">
+
       <div class="container">
 
         <div class="case-related-header">
+
           <span class="section-label">
-            Projets associés
+            ${escapeHtml(label.eyebrow)}
           </span>
 
           <h2 class="case-section-title">
-            Découvrir les projets menés chez Stellantis
+            ${escapeHtml(label.title)}
           </h2>
+
         </div>
 
         <div class="case-related-grid">
 
-          ${related
-            .map(([id, item]) => {
-              const relatedText =
-                CONTENT?.[currentLang]?.projectDetails?.[id] ||
-                CONTENT?.fr?.projectDetails?.[id];
-
-              if (!relatedText) return "";
-
-              return `
-                <a
-                  href="case-study.html?id=${encodeURIComponent(id)}"
-                  class="case-related-card">
-
-                  <div class="case-related-media">
-                    ${
-                      item.heroImage
-                        ? `
-                          <img
-                            src="${escapeAttr(item.heroImage)}"
-                            alt="${escapeAttr(relatedText.hero.title)}"
-                            loading="lazy">
-                        `
-                        : ""
-                    }
-                  </div>
-
-                  <div class="case-related-content">
-                    <span class="case-related-eyebrow">
-                      Stellantis MEA
-                    </span>
-
-                    <h3>
-                      ${escapeHtml(relatedText.hero.title)}
-                    </h3>
-
-                    ${
-                      relatedText.hero.subtitle
-                        ? `
-                          <p>
-                            ${escapeHtml(relatedText.hero.subtitle)}
-                          </p>
-                        `
-                        : ""
-                    }
-
-                    <span class="case-related-link">
-                      Découvrir le projet →
-                    </span>
-                  </div>
-
-                </a>
-              `;
-            })
-            .join("")}
+          ${cards}
 
         </div>
 
       </div>
+
     </section>
   `;
 }
