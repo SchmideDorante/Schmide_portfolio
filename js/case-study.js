@@ -117,13 +117,18 @@ const ui = UI[currentLang] || UI.fr;
 
 
   /*Rendu de la page*/
-
+  
   root.innerHTML = `
     ${renderHero(technicalData, textData)}
     ${renderCompactProjectInfo(textData)}
+    ${renderListSection(textData.objectives)}
+    ${renderStepsSection(textData.process)}
+    ${renderListSection(textData.deliverables)}
     ${renderGallery(technicalData.gallery, textData.hero.title)}
     ${renderKpis(textData.kpis)}
     ${renderChallenges(textData.challenges)}
+    ${renderReflection(textData.reflection)}
+    ${renderRelatedProjects(projectId, technicalData)}
   `;
 
 
@@ -746,6 +751,96 @@ const ui = UI[currentLang] || UI.fr;
     `;
   }
 
+function renderRelatedProjects(projectId, project) {
+  if (!project?.group) return "";
+
+  const related = Object.entries(PROJECTS)
+    .filter(([id, item]) => {
+      return (
+        id !== projectId &&
+        item.group === project.group
+      );
+    });
+
+  if (!related.length) return "";
+
+  return `
+    <section class="case-section case-related-section">
+      <div class="container">
+
+        <div class="case-related-header">
+          <span class="section-label">
+            Projets associés
+          </span>
+
+          <h2 class="case-section-title">
+            Découvrir les projets menés chez Stellantis
+          </h2>
+        </div>
+
+        <div class="case-related-grid">
+
+          ${related
+            .map(([id, item]) => {
+              const relatedText =
+                CONTENT?.[currentLang]?.projectDetails?.[id] ||
+                CONTENT?.fr?.projectDetails?.[id];
+
+              if (!relatedText) return "";
+
+              return `
+                <a
+                  href="case-study.html?id=${encodeURIComponent(id)}"
+                  class="case-related-card">
+
+                  <div class="case-related-media">
+                    ${
+                      item.heroImage
+                        ? `
+                          <img
+                            src="${escapeAttr(item.heroImage)}"
+                            alt="${escapeAttr(relatedText.hero.title)}"
+                            loading="lazy">
+                        `
+                        : ""
+                    }
+                  </div>
+
+                  <div class="case-related-content">
+                    <span class="case-related-eyebrow">
+                      Stellantis MEA
+                    </span>
+
+                    <h3>
+                      ${escapeHtml(relatedText.hero.title)}
+                    </h3>
+
+                    ${
+                      relatedText.hero.subtitle
+                        ? `
+                          <p>
+                            ${escapeHtml(relatedText.hero.subtitle)}
+                          </p>
+                        `
+                        : ""
+                    }
+
+                    <span class="case-related-link">
+                      Découvrir le projet →
+                    </span>
+                  </div>
+
+                </a>
+              `;
+            })
+            .join("")}
+
+        </div>
+
+      </div>
+    </section>
+  `;
+}
 
   /*UTILITAIRES*/
 

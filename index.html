@@ -4,15 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio de Schmide Dorante — communication digitale, gestion de projet, audiovisuel et projets créatifs." />
+  <meta name="author" content="Schmide Dorante" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Schmide Dorante — Communication digitale & projets créatifs" />
+  <meta
+    property="og:description"
+    content="Portfolio de Schmide Dorante — communication digitale, gestion de projet, audiovisuel et projets créatifs." />
+  <meta property="og:image" content="assets/img/portfolio-preview.jpg" />
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Schmide Dorante — Communication digitale & projets créatifs" />
+  <meta
+    name="twitter:description"
+    content="Portfolio de Schmide Dorante — communication digitale, gestion de projet, audiovisuel et projets créatifs." />
+  <meta name="twitter:image" content="assets/img/portfolio-preview.jpg" />
   <meta name="theme-color" content="#f3ede2" />
   <title>Schmide Dorante — Communication digitale &amp; projets créatifs</title>
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
-
   <link rel="stylesheet" href="css/style.css" />
   <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
 </head>
@@ -46,10 +57,10 @@
       </ul>
 
       <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Langue">
-          <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
-          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          <button class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+        <div class="lang-switcher" role="group" aria-label="Choisir la langue">
+          <button class="lang-btn" data-lang="fr" aria-label="Français" aria-pressed="true"> FR</button>
+          <button class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button class="lang-btn" data-lang="kr" aria-label="한국어" aria-pressed="false">KR</button>
         </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre" title="Basculer le thème">
           <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,7 +77,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- HERO -->
     <section class="hero" id="hero" aria-label="Introduction">
@@ -241,7 +252,7 @@
           <div class="about-video reveal reveal-delay-1">
             <iframe
               src="https://www.youtube.com/embed/ghpw4NJUdPw"
-              title="Vidéo projet"
+              title="Vidéo de présentation d’un projet audiovisuel et de communication"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
@@ -424,7 +435,14 @@
                 type="text"
                 placeholder="Votre nom complet"
                 data-i18n-ph="contact.formNamePh"
+                aria-describedby="contact-name-error"
                 required>
+              <p
+                class="form-error"
+                id="contact-name-error"
+                aria-live="polite">
+              </p> 
+                
             </div>
 
             <div class="form-group">
@@ -442,7 +460,13 @@
                 type="email"
                 placeholder="votre@email.com"
                 data-i18n-ph="contact.formEmailPh"
+                aria-describedby="contact-email-error"
                 required>
+              <p
+                class="form-error"
+                id="contact-email-error"
+                aria-live="polite">
+              </p>
             </div>
 
             <div class="form-group">
@@ -460,7 +484,13 @@
                 rows="7"
                 placeholder="Parlez-moi de votre projet ou de votre opportunité…"
                 data-i18n-ph="contact.formMessagePh"
+                aria-describedby="contact-message-error"
                 required></textarea>
+              <p
+                class="form-error"
+                id="contact-message-error"
+                aria-live="polite">
+              </p>
             </div>
 
             <button

@@ -5,6 +5,8 @@ const PROJECT_META = [
     type: "communication",
     badge: "pro",
     year: "2024–2026",
+    group: "stellantis",
+    parent: null,   
     hue: 8,
     featured: true,
     thumbnail: "assets/img/projects/stellantis/cover.jpg"
@@ -15,6 +17,8 @@ const PROJECT_META = [
     type: "communication",
     badge: "pro",
     year: "2025–2026",
+    group: "stellantis",
+    parent: "stellantis-internal-com",
     hue: 28,
     featured: true,
     thumbnail: "assets/img/projects/mea-moves/cover.jpg"
@@ -25,6 +29,8 @@ const PROJECT_META = [
     type: "communication",
     badge: "pro",
     year: "2025",
+    group: "stellantis",
+    parent: "stellantis-internal-com",
     hue: 45,
     featured: true,
     thumbnail: "assets/img/projects/zen-break/cover.jpg"

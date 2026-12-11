@@ -3,43 +3,690 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="Mentions légales du portfolio de Schmide Dorante." />
+
+  <meta name="author" content="Schmide Dorante" />
+  <meta name="theme-color" content="#f3ede2" />
+
   <title>Mentions légales — Schmide Dorante</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/img/favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    body { cursor: auto; }
-    a, button { cursor: auto; }
-    .legal { max-width: 720px; margin: 0 auto; padding: 8rem 2rem 6rem; }
-    .legal h1 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 2rem; }
-    .legal h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 2rem 0 .8rem; }
-    .legal p, .legal li { color: var(--ink-soft); font-size: .92rem; line-height: 1.85; margin-bottom: .6rem; }
-    .legal a { color: var(--rec); }
-    .legal-back { display: inline-block; margin-top: 3rem; font-family: var(--font-mono); font-size: .78rem; }
-  </style>
+
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
 </head>
+
 <body>
-  <main class="legal">
-    <h1>Mentions légales</h1>
 
-    <h2>Éditeur du site</h2>
-    <p>
-      Schmide Dorante<br />
-      Paris, France<br />
-      E‑mail : <a href="mailto:schmidedorante@gmail.com">schmidedorante@gmail.com</a>
-    </p>
+  <!-- Loader -->
+  <div id="loader" role="status" aria-label="Chargement en cours">
+    <div class="loader-content">
+      <span class="loader-initials">DS</span>
+    </div>
+  </div>
 
-    <h2>Hébergement</h2>
-    <p>🔧 À compléter avec le nom, l'adresse et le contact de ton hébergeur une fois le site mis en ligne.</p>
+  <!-- Curseur personnalisé -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
-    <h2>Propriété intellectuelle</h2>
-    <p>L'ensemble des textes, photographies, vidéos et créations présentés sur ce site sont la propriété de Schmide Dorante, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 
-    <h2>Données personnelles</h2>
-    <p>Le formulaire de contact de ce site est fourni à titre de démonstration et n'envoie aucune donnée vers un serveur externe. Si tu connectes ce formulaire à un service d'envoi d'e‑mails, pense à mettre à jour cette section pour informer les visiteurs de l'usage fait de leurs données, conformément au RGPD.</p>
+  <a class="skip-link" href="#main">
+    Aller au contenu principal
+  </a>
 
-    <a class="legal-back" href="index.html">← Retour à l'accueil</a>
+  <!-- HEADER -->
+  <header class="header" id="header">
+
+    <nav class="nav" aria-label="Navigation principale">
+
+      <a
+        href="index.html"
+        class="nav-logo"
+        aria-label="Accueil — Schmide Dorante">
+
+        <span class="nav-logo-full" data-site-name>
+          Schmide Dorante
+        </span>
+
+        <span class="nav-logo-short">
+          DS
+        </span>
+
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+
+        <li>
+          <a
+            href="index.html#about"
+            class="nav-link"
+            data-i18n="nav.about">
+            Mon parcours
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="index.html#skills"
+            class="nav-link"
+            data-i18n="nav.skills">
+            Compétences
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="index.html#projects"
+            class="nav-link"
+            data-i18n="nav.projects">
+            Projets
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="index.html#contact"
+            class="nav-link"
+            data-i18n="nav.contact">
+            Contact
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="projects.html"
+            class="nav-link nav-link-highlight"
+            data-i18n="nav.allProjects">
+            Tous les projets
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="nav-actions">
+
+        <div
+          class="lang-switcher"
+          role="group"
+          aria-label="Choisir la langue">
+
+          <button
+            class="lang-btn"
+            data-lang="fr"
+            aria-label="Français"
+            aria-pressed="true">
+            FR
+          </button>
+
+          <button
+            class="lang-btn"
+            data-lang="en"
+            aria-label="English"
+            aria-pressed="false">
+            EN
+          </button>
+
+          <button
+            class="lang-btn"
+            data-lang="kr"
+            aria-label="한국어"
+            aria-pressed="false">
+            KR
+          </button>
+
+        </div>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Passer en mode sombre"
+          title="Basculer le thème">
+
+          <svg
+            class="icon-sun"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <circle cx="12" cy="12" r="4"></circle>
+
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+
+          </svg>
+
+          <svg
+            class="icon-moon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
+            </path>
+
+          </svg>
+
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Ouvrir le menu">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </button>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- HERO MENTIONS LÉGALES -->
+    <section class="legal-hero">
+
+      <div class="container">
+
+        <p class="legal-eyebrow">
+          Informations légales
+        </p>
+
+        <h1 class="legal-page-title">
+          Mentions légales
+        </h1>
+
+        <p class="legal-page-intro">
+          Informations relatives à l’édition, à l’hébergement,
+          à la propriété intellectuelle et à l’utilisation
+          de ce portfolio.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CONTENU -->
+    <section class="legal-main">
+
+      <div class="container legal-container">
+
+        <a
+          href="index.html"
+          class="legal-back-link">
+          ← Retour à l'accueil
+        </a>
+
+        <div class="legal-info-box">
+
+          <p>
+            <strong>Information :</strong>
+            Ce site est un portfolio personnel édité par Schmide Dorante
+            à des fins de présentation professionnelle. Il présente son
+            parcours, ses compétences ainsi que des projets réalisés dans
+            des contextes professionnels, académiques et personnels.
+          </p>
+
+        </div>
+
+        <!-- 1 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              1
+            </span>
+
+            <h2>
+              Éditeur du site
+            </h2>
+
+          </div>
+
+          <p>
+            Le présent site est édité par une personne physique.
+          </p>
+
+          <div class="legal-table-wrapper">
+
+            <table class="legal-table">
+
+              <thead>
+                <tr>
+                  <th>Information</th>
+                  <th>Valeur</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Nom et prénom</td>
+                  <td>Schmide Dorante</td>
+                </tr>
+
+                <tr>
+                  <td>Adresse e-mail</td>
+                  <td>
+                    <a href="mailto:schmidedorante@gmail.com">
+                      schmidedorante@gmail.com
+                    </a>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p>
+            Schmide Dorante est également directrice de la publication
+            de ce site.
+          </p>
+
+        </section>
+
+        <!-- 2 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              2
+            </span>
+
+            <h2>
+              Hébergeur
+            </h2>
+
+          </div>
+
+          <p>
+            Le présent site est hébergé par :
+          </p>
+
+          <div class="legal-table-wrapper">
+
+            <table class="legal-table">
+
+              <thead>
+                <tr>
+                  <th>Information</th>
+                  <th>Valeur</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Dénomination sociale</td>
+                  <td>GitHub, Inc.</td>
+                </tr>
+
+                <tr>
+                  <td>Siège social</td>
+                  <td>
+                    88 Colin P. Kelly Jr. St.,
+                    San Francisco, CA 94107,
+                    États-Unis
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Service d'hébergement</td>
+                  <td>GitHub Pages</td>
+                </tr>
+
+                <tr>
+                  <td>Site</td>
+                  <td>
+                    <a
+                      href="https://pages.github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      pages.github.com
+                    </a>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+        <!-- 3 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              3
+            </span>
+
+            <h2>
+              Propriété intellectuelle
+            </h2>
+
+          </div>
+
+          <p>
+            Sauf mention contraire, les textes, éléments graphiques,
+            mises en page et créations originales réalisés spécifiquement
+            pour ce portfolio sont protégés par le droit de la propriété
+            intellectuelle.
+          </p>
+
+          <p>
+            Toute reproduction, représentation, adaptation, modification
+            ou utilisation de ces éléments sans autorisation préalable
+            est interdite, sauf dans les cas prévus par la loi.
+          </p>
+
+          <p>
+            Les polices utilisées sur ce site sont notamment
+            Inter, Fraunces, Space Mono et Noto Sans KR,
+            distribuées via Google Fonts selon leurs licences respectives.
+          </p>
+
+        </section>
+
+        <!-- 4 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              4
+            </span>
+
+            <h2>
+              Projets et contenus de tiers
+            </h2>
+
+          </div>
+
+          <p>
+            Certains projets présentés sur ce portfolio ont été réalisés
+            dans un cadre professionnel, académique ou collaboratif.
+          </p>
+
+          <p>
+            Les marques, logos, noms commerciaux, photographies, vidéos,
+            documents, interfaces et autres éléments appartenant à des tiers
+            restent la propriété de leurs titulaires respectifs.
+          </p>
+
+          <p>
+            Leur présence sur ce site a pour seul objectif d’illustrer
+            le parcours, les compétences et les contributions de
+            Schmide Dorante dans le cadre des projets présentés.
+          </p>
+
+        </section>
+
+        <!-- 5 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              5
+            </span>
+
+            <h2>
+              Données personnelles et confidentialité
+            </h2>
+
+          </div>
+
+          <p>
+            Ce site ne collecte pas de données personnelles à des fins
+            commerciales ou publicitaires.
+          </p>
+
+          <p>
+            Certaines préférences techniques, notamment la langue choisie
+            et le thème clair ou sombre, peuvent être enregistrées localement
+            dans le navigateur afin d'améliorer l'expérience de navigation.
+          </p>
+
+          <p>
+            Le formulaire de contact présent sur le site est actuellement
+            en cours de configuration. Lorsqu’il sera activé, les informations
+            transmises seront utilisées uniquement afin de répondre aux
+            demandes adressées via le portfolio.
+          </p>
+
+          <p>
+            Le site intègre également une vidéo hébergée par YouTube.
+            L’activation de contenus externes peut entraîner le dépôt ou
+            la lecture de traceurs par le fournisseur tiers concerné.
+          </p>
+
+          <p>
+            Pour plus d’informations sur la gestion des données par YouTube,
+            vous pouvez consulter les règles de confidentialité de Google.
+          </p>
+
+        </section>
+
+        <!-- 6 -->
+        <section class="legal-section">
+
+          <div class="legal-section-heading">
+
+            <span class="legal-number">
+              6
+            </span>
+
+            <h2>
+              Liens hypertextes
+            </h2>
+
+          </div>
+
+          <p>
+            Ce site peut contenir des liens vers des sites ou services tiers,
+            notamment LinkedIn, YouTube, GitHub ou d’autres plateformes.
+          </p>
+
+          <p>
+            Ces liens sont fournis à titre informatif. Schmide Dorante ne peut
+            être tenue responsable du contenu, du fonctionnement ou des
+            pratiques de confidentialité de ces sites tiers.
+          </p>
+
+        </section>
+
+        <p class="legal-updated">
+          Dernière mise à jour : août 2026
+        </p>
+
+      </div>
+
+    </section>
+
   </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div class="footer-identity">
+
+          <span
+            class="footer-logo"
+            data-site-name>
+            Schmide Dorante
+          </span>
+
+          <p
+            class="footer-tagline"
+            data-i18n="footer.tagline">
+            Communication digitale &amp; projets créatifs
+          </p>
+
+        </div>
+
+        <nav
+          class="footer-nav"
+          aria-label="Navigation du pied de page">
+
+          <p
+            class="footer-nav-title"
+            data-i18n="footer.navTitle">
+            Navigation
+          </p>
+
+          <ul>
+
+            <li>
+              <a
+                href="index.html#about"
+                data-i18n="nav.about">
+                Mon parcours
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="index.html#skills"
+                data-i18n="nav.skills">
+                Compétences
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="index.html#contact"
+                data-i18n="nav.contact">
+                Contact
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="projects.html"
+                data-i18n="nav.allProjects">
+                Tous les projets →
+              </a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+        <div class="footer-contact">
+
+          <p
+            class="footer-nav-title"
+            data-i18n="footer.contactTitle">
+            Contact
+          </p>
+
+          <ul>
+
+            <li>
+              <a
+                data-site-email
+                href="#">
+
+                <span data-site-email-text>
+                  schmidedorante@gmail.com
+                </span>
+
+              </a>
+            </li>
+
+            <li>
+              <a
+                data-site-linkedin
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p data-i18n="footer.copyright">
+          © 2026 Schmide Dorante — Tous droits réservés.
+        </p>
+
+        <a
+          href="mentions-legales.html"
+          data-i18n="footer.legal">
+          Mentions légales
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+
 </body>
 </html>

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f3ede2" />
   <title>Schmide Dorante — Communication digitale &amp; projets créatifs</title>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +34,8 @@
   <header class="header" id="header">
     <nav class="nav" aria-label="Navigation principale">
       <a href="index.html" class="nav-logo" aria-label="Accueil — Schmide Dorante">
-        <span data-site-name> Schmide Dorante</span>
+        <span class="nav-logo-full" data-site-name>Schmide Dorante</span>
+        <span class="nav-logo-short">DS</span>
       </a>
 
       <ul class="nav-menu" id="nav-menu">
@@ -46,10 +47,10 @@
       </ul>
 
       <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Langue">
-          <button class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
-          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          <button class="lang-btn" data-lang="kr" aria-pressed="false">KR</button>
+        <div class="lang-switcher" role="group" aria-label="Choisir la langue">
+          <button class="lang-btn" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+          <button class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button class="lang-btn" data-lang="kr" aria-label="한국어" aria-pressed="false">KR</button>
         </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Passer en mode sombre" title="Basculer le thème">
           <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,40 +67,143 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div id="case-study-root"></div>
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <span class="footer-logo" data-site-name>Schmide Dorante</span>
-          <p class="footer-tagline" data-i18n="footer.tagline">Réalisatrice &amp; Monteuse</p>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+
+          <div class="footer-identity">
+
+            <span class="footer-logo" data-site-name>
+              Schmide Dorante
+            </span>
+
+            <p
+              class="footer-tagline"
+              data-i18n="footer.tagline">
+              Communication digitale &amp; projets créatifs
+            </p>
+
+            <div class="footer-socials">
+
+              <a
+                class="footer-social-link"
+                data-site-linkedin
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn">
+                <span class="social-linkedin-icon" aria-hidden="true">in</span>
+              </a>
+
+              <a
+                class="footer-social-link"
+                data-site-email
+                href="#"
+                aria-label="Envoyer un e-mail">
+
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 7 9 6 9-6"></path>
+                </svg>
+
+              </a>
+
+            </div>
+          </div>
+
+          <nav class="footer-nav" aria-label="Navigation du pied de page">
+
+            <p
+              class="footer-nav-title"
+              data-i18n="footer.navTitle">
+              Navigation
+            </p>
+
+            <ul>
+              <li>
+                <a href="index.html#about" data-i18n="nav.about">
+                  Mon parcours
+                </a>
+              </li>
+
+              <li>
+                <a href="index.html#skills" data-i18n="nav.skills">
+                  Compétences
+                </a>
+              </li>
+
+              <li>
+                <a href="index.html#contact" data-i18n="nav.contact">
+                  Contact
+                </a>
+              </li>
+
+              <li>
+                <a href="projects.html" data-i18n="nav.allProjects">
+                  Tous les projets →
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="footer-contact">
+
+            <p
+              class="footer-nav-title"
+              data-i18n="footer.contactTitle">
+              Contact
+            </p>
+
+            <ul>
+              <li>
+                <a data-site-email href="#">
+                  <span data-site-email-text>
+                    schmidedorante@gmail.com
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  data-site-linkedin
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+
+          </div>
+
         </div>
-        <nav class="footer-nav" aria-label="Pied de page">
-          <p class="footer-nav-title" data-i18n="footer.navTitle">Navigation</p>
-          <ul>
-            <li><a href="#about" data-i18n="nav.about">À propos</a></li>
-            <li><a href="#skills" data-i18n="nav.skills">Compétences</a></li>
-            <li><a href="projects.html" data-i18n="nav.allProjects">Tous les projets</a></li>
-          </ul>
-        </nav>
-        <div class="footer-contact">
-          <p class="footer-nav-title" data-i18n="footer.contactTitle">Contact</p>
-          <ul>
-            <li><a data-site-email href="#"><span data-site-email-text>schmidedorante@gmail.com</span></a></li>
-            <li><a href="#" data-site-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          </ul>
+
+        <div class="footer-bottom">
+          <p data-i18n="footer.copyright">
+            © 2026 Schmide Dorante — Tous droits réservés.
+          </p>
+          <a
+            href="mentions-legales.html"
+            data-i18n="footer.legal">
+            Mentions légales
+          </a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p data-i18n="footer.copyright">© 2026 Schmide Dorante — Tous droits réservés.</p>
-        <a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a>
-      </div>
-    </div>
-  </footer>
+    </footer>
   <script src="js/site.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/content.js"></script>

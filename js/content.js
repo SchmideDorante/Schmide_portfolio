@@ -12,6 +12,14 @@ fr: {
     allProjects: "Tous les projets →",
     back: "← Retour à l'accueil",
   },
+
+  ui: {
+  menuOpen: "Ouvrir le menu",
+  menuClose: "Fermer le menu",
+  themeDark: "Passer en mode sombre",
+  themeLight: "Passer en mode clair"
+  },
+
   hero: {
     greeting: "Bonjour, je suis",
       typed: [
@@ -386,6 +394,14 @@ fr: {
       contact: "Contact", allProjects: "All projects →",
       back: "← Back to home",
     },
+
+    ui: {
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
+      themeDark: "Switch to dark mode",
+      themeLight: "Switch to light mode"
+   },
+
     hero: {
       greeting: "Hi, I'm",
 
@@ -777,6 +793,14 @@ fr: {
       contact: "연락처", allProjects: "전체 프로젝트 →",
       back: "← 홈으로 돌아가기",
     },
+    
+    ui: {
+      menuOpen: "메뉴 열기",
+      menuClose: "메뉴 닫기",
+      themeDark: "다크 모드로 전환",
+      themeLight: "라이트 모드로 전환"
+    },
+
     hero: {
       greeting: "안녕하세요, 저는",
 

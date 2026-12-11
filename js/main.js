@@ -76,11 +76,18 @@
       toggle.addEventListener("click", () => {
         const open = menu.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+          "aria-label",
+            open
+              ? CONTENT[currentLang].ui.menuClose
+              : CONTENT[currentLang].ui.menuOpen
+        );
       });
       $$(".nav-link", menu).forEach((link) =>
         link.addEventListener("click", () => {
           menu.classList.remove("open");
           toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", CONTENT[currentLang].ui.menuOpen);
         })
       );
     }
@@ -219,13 +226,15 @@ function renderProjectsGrid(gridId, lang, filter = "all", limit = null) {
     .map(
       (project, index) => `
         <article
-          class="project-card reveal reveal-delay-${Math.min(index, 4)}"
+          class="project-card"
           role="listitem">
 
           <a
             href="case-study.html?id=${encodeURIComponent(project.id)}"
             class="project-card-link"
-            aria-label="Voir le projet : ${escapeHtml(project.title)}">
+            aria-label="${escapeHtml(
+              `${CONTENT[lang].projectsPage.viewProject} : ${project.title}`
+            )}">         
           </a>
 
           <div class="project-card-media">
@@ -499,7 +508,7 @@ function renderProjectsGrid(gridId, lang, filter = "all", limit = null) {
   if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
   const updateLabel = () => {
     const isDark = document.documentElement.classList.contains("dark");
-    toggle.setAttribute("aria-label", isDark ? "Passer en mode clair" : "Passer en mode sombre");
+    toggle.setAttribute("aria-label", isDark ? CONTENT[currentLang].ui.themeLight : CONTENT[currentLang].ui.themeDark);
   };
   updateLabel();
   toggle.addEventListener("click", () => {
