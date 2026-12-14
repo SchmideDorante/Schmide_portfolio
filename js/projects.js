@@ -69,47 +69,42 @@ const PROJECT_META = [
 
 /*DONNÉES VISUELLES DES CASE STUDIES*/
 
+const MEA_MOVES_LOGO =
+  "assets/img/projects/stellantis/mea-moves/edition-03/logo.webp";
+
 const PROJECTS = {
+
   "stellantis-internal-com": {
-  accent: "#c1272d",
+    heroImage:
+      "assets/img/projects/stellantis/cover.jpg",
 
-  heroImage:
-    "assets/img/projects/stellantis/cover.jpg",
-
-  gallery: [
-    "assets/img/projects/stellantis/cover.jpg"
-  ]
-},
+    gallery: []
+  },
 
   "mea-moves": {
-    accent: "#d77832",
+    heroImage: MEA_MOVES_LOGO,
+    heroType: "logo",
 
-    heroImage:
-      "assets/img/projects/mea-moves/edition-03/logo.webp",
-
-    gallery: [
-      "assets/img/projects/mea-moves/gallery-01.jpg",
-      "assets/img/projects/mea-moves/gallery-02.jpg",
-      "assets/img/projects/mea-moves/gallery-03.jpg"
-    ],
+    gallery: [],
 
     editions: {
+
       "edition-03": {
-        logo: "assets/img/projects/mea-moves/edition-03/logo.webp",
+        logo: MEA_MOVES_LOGO,
         posters: [],
         digitalVisuals: [],
         video: null
       },
 
       "edition-04": {
-        logo: null,
+        logo: MEA_MOVES_LOGO,
         posters: [],
         digitalVisuals: [],
         video: "https://youtu.be/f6sOQW2zdIA"
       },
 
       "edition-05": {
-        logo: "assets/img/projects/mea-moves/edition-05/logo.webp",
+        logo: MEA_MOVES_LOGO,
         posters: [],
         digitalVisuals: [],
         video: "https://youtu.be/DHe_vtH2LZQ"

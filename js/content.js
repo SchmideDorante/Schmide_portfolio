@@ -438,12 +438,11 @@ editions: {
     {
       id: "edition-03",
       number: "03",
-      title: "MEA Moves — 3ème édition",
-      subtitle: "Mobiliser et fédérer les collaborateurs",
-      date: "Janvier – février 2025",
+      title: "MEA Moves - Stronger Together",
+      subtitle: "Créer des habitudes saines à travers une expérience collective",
+      date: "27 Janvier – 24 février 2025",
       platform: "SquadEasy",
-      description:
-        "Inscrite dans le programme Wellbeing de Stellantis, cette troisième édition avait pour ambition de promouvoir l’activité physique, de renforcer la cohésion des équipes et de développer le sentiment d’appartenance à la région Middle East & Africa. Le challenge s’appuyait sur une expérience digitale combinant activités physiques, missions collectives et interactions sociales.",
+      description: "En réponse à l’engagement croissant des collaborateurs lors des précédentes éditions, la troisième édition de MEA Moves a évolué vers un format de quatre semaines, réunissant plus de 1 500 participants actifs. À travers des semaines thématiques, des activités interactives et des challenges créatifs, le programme encourageait l’adoption de nouvelles habitudes saines, tout en impliquant les collaborateurs et leurs proches dans une expérience collective. Un objectif commun fédérait les participants : parcourir ensemble 500 000 kilomètres à travers un parcours virtuel inspiré des sept merveilles du monde.",
       objectives: [
         "Encourager la pratique régulière d’une activité physique.",
         "Renforcer la cohésion entre les collaborateurs.",

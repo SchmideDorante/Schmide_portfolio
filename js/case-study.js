@@ -107,11 +107,6 @@ const ui = UI[currentLang] || UI.fr;
 
   /*Configuration projet*/
 
-  document.documentElement.style.setProperty(
-    "--case-accent",
-    technicalData.accent || "#c1272d"
-  );
-
   document.title =
     `${textData.hero.title} — Schmide Dorante`;
 
@@ -121,7 +116,7 @@ const ui = UI[currentLang] || UI.fr;
   root.innerHTML = `
     ${renderHero(technicalData, textData)}
     ${renderCompactProjectInfo(textData)}
-    ${renderListSection(textData.objectives)}
+    ${renderListSection(textData.objectives, "horizontal")}
     ${renderStepsSection(textData.process)}
     ${renderListSection(textData.deliverables)}
     ${renderGallery(technicalData.gallery, textData.hero.title)}
@@ -173,11 +168,8 @@ const ui = UI[currentLang] || UI.fr;
 
           </div>
 
-          <div class="case-hero-visual">
-
-            <img
-              src="${escapeAttr(project.heroImage)}"
-              alt="${escapeAttr(content.hero.title)}">
+          <div class="case-hero-visual ${project.heroType === "logo" ? "case-hero-visual--logo" : ""}">
+            <img src="${escapeAttr(project.heroImage)}" alt="${escapeAttr(content.hero.title)}">
 
           </div>
 
@@ -479,8 +471,7 @@ const ui = UI[currentLang] || UI.fr;
 
 
   /*SECTION LISTE*/
-
-  function renderListSection(section) {
+  function renderListSection(section, layout = "default") {
     if (
       !section ||
       !Array.isArray(section.items)
@@ -488,16 +479,18 @@ const ui = UI[currentLang] || UI.fr;
       return "";
     }
 
+    const isHorizontal = layout === "horizontal";
+
     return `
       <section class="case-section">
 
-        <div class="container case-grid">
+        <div class="container case-grid ${isHorizontal ? "case-grid--horizontal" : ""}">
 
           <h2>
             ${escapeHtml(section.title)}
           </h2>
 
-          <div class="case-list">
+          <div class="case-list ${isHorizontal ? "case-list--horizontal" : ""}">
 
             ${section.items
               .map(
@@ -799,13 +792,80 @@ function renderEditions(section, media = {}) {
 
       <div class="container">
 
-        <h2 class="case-section-title">
-          ${escapeHtml(section.title || label.title)}
-        </h2>
+        <div class="case-editions-intro">
+
+          <span class="section-label">
+            MEA MOVES · 2025 — 2026
+          </span>
+
+          <h2 class="case-editions-heading">
+            ${escapeHtml(section.title || label.title)}
+          </h2>
+
+          <nav class="case-editions-nav">
+
+            ${section.items.map((edition) => `
+              <a
+                class="case-editions-nav-item"
+                href="#${escapeAttr(edition.id)}">
+
+                <span class="case-editions-nav-number"
+                      data-edition-number="${escapeAttr(edition.number)}">
+                  ${escapeHtml(
+                    currentLang === "kr"
+                      ? `제${Number(edition.number)}회`
+                      : currentLang === "en"
+                        ? `Edition ${Number(edition.number)}`
+                        : `${Number(edition.number)}e édition`
+                  )}
+                </span>
+
+                <h3>
+                  ${escapeHtml(edition.title)}
+                </h3>
+
+                <p>
+                  ${escapeHtml(edition.date || "")}
+                </p>
+
+                <span
+                  class="case-editions-nav-arrow"
+                  aria-hidden="true">
+                  ↘
+                </span>
+
+              </a>
+            `).join("")}
+          </nav>
+
+        </div>
 
         ${section.items.map((edition) => {
 
           const assets = media?.[edition.id] || {};
+          const editionLabels = {
+            fr: {
+              "03": "3e édition",
+              "04": "4e édition",
+              "05": "5e édition"
+            },
+
+            en: {
+              "03": "3rd edition",
+              "04": "4th edition",
+              "05": "5th edition"
+            },
+
+            kr: {
+              "03": "제3회",
+              "04": "제4회",
+              "05": "제5회"
+            }
+          };
+
+          const editionLabel =
+            editionLabels[currentLang]?.[edition.number] ||
+            edition.number;
 
           return `
             <article class="case-edition" id="${escapeAttr(edition.id)}">
@@ -815,7 +875,7 @@ function renderEditions(section, media = {}) {
                 <div>
 
                   <span class="case-edition-number">
-                    ${escapeHtml(edition.number)}
+                    ${escapeHtml(editionLabel)}
                   </span>
 
                   <h3 class="case-edition-title">
@@ -857,15 +917,19 @@ function renderEditions(section, media = {}) {
                 </p>
               ` : ""}
 
-              ${renderEditionList(
-                label.objectives,
-                edition.objectives
-              )}
+              <div class="case-edition-content-grid">
 
-              ${renderEditionList(
-                label.contributions,
-                edition.contributions
-              )}
+                ${renderEditionList(
+                  label.objectives,
+                  edition.objectives
+                )}
+
+                ${renderEditionList(
+                  label.contributions,
+                  edition.contributions
+                )}
+
+              </div>
 
               ${Array.isArray(edition.kpis) && edition.kpis.length ? `
                 <div class="case-edition-block">
@@ -938,9 +1002,35 @@ function renderEditionList(title, items) {
 
       <ul class="case-edition-list">
 
-        ${items.map((item) => `
-          <li>${escapeHtml(item)}</li>
-        `).join("")}
+        ${items.map((item) => {
+
+          if (typeof item === "string") {
+            return `
+              <li>${escapeHtml(item)}</li>
+            `;
+          }
+
+          if (item && typeof item === "object") {
+            return `
+              <li class="case-edition-contribution">
+
+                <strong>
+                  ${escapeHtml(item.title)}
+                </strong>
+
+                ${item.description ? `
+                  <span>
+                    ${escapeHtml(item.description)}
+                  </span>
+                ` : ""}
+
+              </li>
+            `;
+          }
+
+          return "";
+
+        }).join("")}
 
       </ul>
 
@@ -1015,15 +1105,13 @@ function renderEditionVideo(video, title) {
 
   return `
     <div class="case-edition-block">
-
       <h4>${escapeHtml(title)}</h4>
-
       <div class="case-edition-video">
-
         <iframe
           src="https://www.youtube-nocookie.com/embed/${videoId}"
           title="${escapeAttr(title)}"
           loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
         </iframe>
@@ -1187,5 +1275,529 @@ function renderRelatedProjects(projectId) {
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
+
+
+  /* ANIMATIONS AU SCROLL */
+
+  function initEditionAnimations() {
+
+    const headers = document.querySelectorAll(
+      ".case-edition-header"
+    );
+
+    if (
+      !headers.length ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add(
+              "is-visible"
+            );
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    headers.forEach((header) => {
+
+      header.classList.add("reveal-ready");
+
+      observer.observe(header);
+
+    });
+
+  }
+/* Navigation flottante des éditions */
+
+function initEditionNavigation() {
+
+  const section = root.querySelector(".case-editions");
+  const timeline = root.querySelector(".case-editions-nav");
+
+  if (!section || !timeline) return;
+
+  const originalLinks = Array.from(
+    timeline.querySelectorAll(".case-editions-nav-item")
+  );
+
+  const editions = originalLinks.map((link) => {
+
+    const id = link.getAttribute("href").slice(1);
+
+    return {
+      id,
+      number: link.querySelector(
+        ".case-editions-nav-number"
+      )?.dataset.editionNumber,
+      target: document.getElementById(id)
+    };
+
+  }).filter((edition) => edition.target);
+
+  if (!editions.length) return;
+
+  const labels = {
+    fr: {
+      title: "Les éditions",
+      items: {
+        "03": "3e édition",
+        "04": "4e édition",
+        "05": "5e édition"
+      }
+    },
+    en: {
+      title: "Challenge editions",
+      items: {
+        "03": "3rd edition",
+        "04": "4th edition",
+        "05": "5th edition"
+      }
+    },
+    kr: {
+      title: "챌린지 에디션",
+      items: {
+        "03": "제3회",
+        "04": "제4회",
+        "05": "제5회"
+      }
+    }
+  };
+
+  const label = labels[currentLang] || labels.fr;
+
+  const navigation = document.createElement("nav");
+
+  navigation.className = "case-editions-sticky";
+  navigation.setAttribute("aria-label", label.title);
+  navigation.inert = true;
+
+  navigation.innerHTML = `
+    <div class="case-editions-sticky-inner">
+
+      <span class="case-editions-sticky-label">
+        MEA MOVES
+      </span>
+
+      <div class="case-editions-sticky-links">
+
+        ${editions.map((edition) => `
+          <a
+            class="case-editions-sticky-link"
+            href="#${escapeAttr(edition.id)}">
+
+            ${escapeHtml(
+              label.items[edition.number] || edition.number
+            )}
+
+          </a>
+        `).join("")}
+
+      </div>
+
+    </div>
+  `;
+
+  document.body.appendChild(navigation);
+
+  const links = Array.from(
+    navigation.querySelectorAll(
+      ".case-editions-sticky-link"
+    )
+  );
+
+  editions.forEach((edition) => {
+    edition.target.classList.add("case-edition-anchor");
+  });
+
+  function updateNavigation() {
+
+    const headerHeight =
+      document.querySelector(".header")
+        ?.getBoundingClientRect().height || 72;
+
+    const isMobile = window.innerWidth <= 700;
+
+    const offset = headerHeight +
+      (isMobile ? 16 : navigation.offsetHeight + 16);
+
+    const timelineRect = timeline.getBoundingClientRect();
+    const sectionRect = section.getBoundingClientRect();
+
+    const visible =
+      timelineRect.bottom <= headerHeight &&
+      sectionRect.bottom > offset;
+
+    navigation.classList.toggle("is-visible", visible);
+    navigation.inert = !visible;
+
+    let activeIndex = 0;
+
+    editions.forEach((edition, index) => {
+
+      if (
+        edition.target.getBoundingClientRect().top
+        <= offset + 2
+      ) {
+        activeIndex = index;
+      }
+
+    });
+
+    links.forEach((link, index) => {
+
+      const active = index === activeIndex;
+
+      link.classList.toggle("is-active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+    });
+
+  }
+
+  let ticking = false;
+
+  function requestUpdate() {
+
+    if (ticking) return;
+
+    ticking = true;
+
+    window.requestAnimationFrame(() => {
+
+      updateNavigation();
+      ticking = false;
+
+    });
+
+  }
+
+  window.addEventListener(
+    "scroll",
+    requestUpdate,
+    { passive: true }
+  );
+
+  window.addEventListener("resize", requestUpdate);
+  window.addEventListener("load", requestUpdate);
+
+  updateNavigation();
+
+}
+
+/* Navigation précédente / suivante */
+
+function initEditionPagination() {
+
+  const timeline = root.querySelector(".case-editions-nav");
+
+  if (!timeline) return;
+
+  const editions = Array.from(
+    timeline.querySelectorAll(".case-editions-nav-item")
+  ).map((link) => {
+
+    const href = link.getAttribute("href");
+
+    if (!href || !href.startsWith("#")) return null;
+
+    return {
+      href,
+      number: link.querySelector(
+        ".case-editions-nav-number"
+      )?.dataset.editionNumber,
+      target: document.getElementById(href.slice(1))
+    };
+
+  }).filter((edition) => edition && edition.target);
+
+  if (editions.length < 2) return;
+
+  const labels = {
+    fr: {
+      previous: "Édition précédente",
+      next: "Édition suivante",
+      navigation: "Navigation entre les éditions",
+      edition: (n) => `${Number(n)}e édition`
+    },
+    en: {
+      previous: "Previous edition",
+      next: "Next edition",
+      navigation: "Edition navigation",
+      edition: (n) => `Edition ${n}`
+    },
+    kr: {
+      previous: "이전 에디션",
+      next: "다음 에디션",
+      navigation: "에디션 탐색",
+      edition: (n) => `제${Number(n)}회`
+    }
+  };
+
+  const label = labels[currentLang] || labels.fr;
+
+  function renderLink(edition, direction) {
+
+    if (!edition) return "";
+
+    const isPrevious = direction === "previous";
+
+    const title = edition.target.querySelector(
+      "h2, h3"
+    )?.textContent.trim() || "";
+
+    return `
+      <a
+        class="case-edition-pagination-link
+               case-edition-pagination-${direction}"
+        href="${escapeAttr(edition.href)}">
+
+        <span class="case-edition-pagination-arrow"
+              aria-hidden="true">
+          ${isPrevious ? "←" : "→"}
+        </span>
+
+        <span class="case-edition-pagination-content">
+
+          <span class="case-edition-pagination-label">
+            ${escapeHtml(label[direction])}
+          </span>
+
+          <strong class="case-edition-pagination-number">
+            ${escapeHtml(label.edition(edition.number))}
+          </strong>
+
+          <span class="case-edition-pagination-title">
+            ${escapeHtml(title)}
+          </span>
+
+        </span>
+
+      </a>
+    `;
+
+  }
+
+  editions.forEach((edition, index) => {
+
+    if (
+      edition.target.querySelector(".case-edition-pagination")
+    ) return;
+
+    const previous = editions[index - 1];
+    const next = editions[index + 1];
+
+    const navigation = document.createElement("nav");
+
+    navigation.className = "case-edition-pagination";
+
+    navigation.setAttribute(
+      "aria-label",
+      label.navigation
+    );
+
+    navigation.innerHTML = `
+      ${renderLink(previous, "previous")}
+      ${renderLink(next, "next")}
+    `;
+
+    edition.target.appendChild(navigation);
+
+  });
+
+}
+
+/* Animation de la timeline */
+
+function initEditionTimeline() {
+
+  const timeline = root.querySelector(
+    ".case-editions-nav"
+  );
+
+  if (!timeline) return;
+
+  if (!("IntersectionObserver" in window)) return;
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  timeline.classList.add("timeline-ready");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach((entry) => {
+
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-visible");
+
+        observer.unobserve(entry.target);
+
+      });
+
+    },
+    { threshold: 0.15 }
+  );
+
+  observer.observe(timeline);
+
+}
+
+/* =========================================
+   KPI — ANIMATION DES CHIFFRES
+========================================= */
+
+function initKpiAnimations() {
+
+  const elements = root.querySelectorAll(
+    ".case-kpi > span, .case-edition-kpi > strong"
+  );
+
+  if (!elements.length) return;
+
+  if (!("IntersectionObserver" in window)) return;
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) return;
+
+  const locales = {
+    fr: "fr-FR",
+    en: "en-US",
+    kr: "ko-KR"
+  };
+
+  const locale = locales[currentLang] || "fr-FR";
+
+  const formatter = new Intl.NumberFormat(locale);
+
+  function animateKpi(element) {
+
+    const original = element.textContent.trim();
+
+    // Formats acceptés :
+    // 1500, 1 500+, 1,500, 97%, 10K+, etc.
+
+    const match = original.match(
+      /^(\d{1,3}(?:[ ,\u00A0\u202F]\d{3})+|\d+)(\s*(?:[KMBkmb])?\+?|\s*%)$/
+    );
+
+    if (!match) return;
+
+    const target = Number(
+      match[1].replace(/[ ,\u00A0\u202F]/g, "")
+    );
+
+    const suffix = match[2] || "";
+
+    if (!Number.isSafeInteger(target)) return;
+
+    const duration = 1100;
+
+    let startTime = null;
+
+    // Conserver la valeur réelle pour les lecteurs d'écran.
+
+    element.setAttribute("aria-label", original);
+
+    function update(timestamp) {
+
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+
+      const progress = Math.min(
+        (timestamp - startTime) / duration,
+        1
+      );
+
+      // Ralentissement progressif en fin d'animation.
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const current = Math.round(target * eased);
+
+      element.textContent =
+        formatter.format(current) + suffix;
+
+      if (progress < 1) {
+
+        window.requestAnimationFrame(update);
+
+      } else {
+
+        // Restaurer exactement la valeur de content.js.
+
+        element.textContent = original;
+
+      }
+
+    }
+
+    window.requestAnimationFrame(update);
+
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach((entry) => {
+
+        if (!entry.isIntersecting) return;
+
+        observer.unobserve(entry.target);
+
+        animateKpi(entry.target);
+
+      });
+
+    },
+    { threshold: 0.35 }
+  );
+
+  elements.forEach((element) => {
+
+    observer.observe(element);
+
+  });
+
+}
+
+  initEditionAnimations();
+  initEditionNavigation();
+  initEditionPagination();
+  initEditionTimeline();
+  initKpiAnimations();
 
 })();
