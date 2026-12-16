@@ -680,21 +680,20 @@ editions: {
   result: {
     title: "Résultat",
     text:
-      "Le challenge a enregistré 2 003 inscriptions et 490 participants actifs, témoignant de la mobilisation des collaborateurs autour d’une initiative collective de santé et de bien-être."
+      "Déployé à l’échelle d’une région comptant 10 000 collaborateurs, le challenge MEA Moves a mobilisé 2 380 participants autour d’une initiative collective de santé, de bien-être et d’engagement."
   },
 
   kpis: {
     title: "Chiffres clés",
     items: [
       {
-        value: "2 003",
-        label: "Collaborateurs inscrits"
+        value: "10K+",
+        label: "Collaborateurs dans la région MEA"
       },
       {
-        value: "490",
-        label: "Participants actifs"
+        value: "2 380",
+        label: "Participants au challenge MEA Moves"
       }
-
     ]
   },
 
@@ -1121,11 +1120,357 @@ editions: {
           text:
             "This experience strengthened my skills in project management, international coordination, internal communication and the management of large-scale digital initiatives."
         }
+      
+      },
 
-      }
+        "mea-moves": {
+          hero: {
+            eyebrow: "Case study",
+            title: "MEA Moves Challenge",
+            subtitle: "Employee engagement & international coordination",
+            intro:
+              "Coordination of a sports challenge designed to promote physical activity, wellbeing and employee engagement across Stellantis Middle East & Africa."
+          },
+
+          overview: {
+            client: "Stellantis",
+            role: "Project coordination and internal communication",
+            duration: "2025 – 2026",
+            region: "Middle East & Africa",
+            languages: [
+              "French",
+              "English"
+            ],
+            tools: [
+              "Canva",
+              "PowerPoint",
+              "Microsoft Teams",
+              "Excel"
+            ]
+          },
+
+          context: {
+            title: "Context",
+            text:
+              "As part of Stellantis Middle East & Africa's wellbeing initiatives, the MEA Moves Challenge was launched to encourage employees to adopt a more active lifestyle. The project promotes workplace health and wellbeing through a collective initiative with an international reach."
+          },
+
+          objectives: {
+            title: "Objectives",
+            items: [
+              "Promote physical activity among employees.",
+              "Strengthen engagement with wellbeing initiatives.",
+              "Mobilise the various entities across the MEA region.",
+              "Measure participation and challenge performance."
+            ]
+          },
+
+          editions: {
+            title: "Challenge editions",
+            intro:
+              "Three editions, three experiences and a continuous improvement approach to strengthening employee engagement on an international scale.",
+
+            items: [
+
+              /* 3RD EDITION */
+
+              {
+                id: "edition-03",
+                number: "03",
+                title: "MEA Moves - Stronger Together",
+                subtitle: "Building healthy habits through a shared experience",
+                date: "27 January – 24 February 2025",
+                platform: "SquadEasy",
+
+                description:
+                  "Building on growing employee engagement in previous editions, the third edition of MEA Moves expanded to a four-week format, bringing together more than 1,500 active participants. Through themed weeks, interactive activities and creative challenges, the programme encouraged healthier habits while involving employees and their loved ones in a shared experience. Participants were united by a common goal: collectively covering 500,000 kilometres along a virtual journey inspired by the Seven Wonders of the World.",
+
+                objectives: [
+                  "Encourage regular physical activity.",
+                  "Strengthen team cohesion among employees.",
+                  "Foster engagement with wellbeing initiatives."
+                ],
+
+                contributions: [
+                  {
+                    title: "Operational coordination",
+                    description:
+                      "Contributed to the coordination of the regional challenge rollout and maintained communication with the various stakeholders involved."
+                  },
+                  {
+                    title: "Visual communication",
+                    description:
+                      "Designed posters and digital assets to promote the challenge and encourage employee participation."
+                  },
+                  {
+                    title: "Employee information and support",
+                    description:
+                      "Contributed to the organisation of informational webinars to introduce the challenge, explain participation requirements and present how it worked."
+                  },
+                  {
+                    title: "Employee engagement",
+                    description:
+                      "Created content designed to sustain employee engagement throughout the challenge."
+                  },
+                  {
+                    title: "Reporting and performance analysis",
+                    description:
+                      "Monitored participation indicators, analysed results and reviewed employee feedback to identify opportunities for improvement."
+                  }
+                ],
+
+                kpis: [
+                  {
+                    value: "1,426",
+                    label: "Participants who joined a team"
+                  },
+                  {
+                    value: "17%",
+                    label: "Regional participation rate"
+                  },
+                  {
+                    value: "90%",
+                    label: "Of respondents reported stronger team cohesion"
+                  },
+                  {
+                    value: "91%",
+                    label: "Of respondents reported an improved mood"
+                  }
+                ],
+
+                reflection:
+                  "The results and employee feedback helped identify new functional requirements and opportunities to improve future editions of the challenge."
+              },
+
+
+              /* 4TH EDITION */
+
+              {
+                id: "edition-04",
+                number: "04",
+                title: "Green Steps Mission",
+                subtitle: "Combining physical activity and environmental engagement",
+                date: "6 October – 2 November 2025",
+                platform: "United Heroes",
+
+                description:
+                  "The fourth edition marked a major milestone in the evolution of the MEA Moves programme with the transition to a new digital platform, United Heroes. Under the Green Steps Mission theme, the challenge combined physical activity, team cohesion and environmental action to encourage healthier and more sustainable habits.",
+
+                objectives: [
+                  "Support employees in adopting a new application.",
+                  "Strengthen engagement through interactive content.",
+                  "Connect individual wellbeing with collective environmental action.",
+                  "Facilitate the regional and local rollout of the challenge."
+                ],
+
+                contributions: [
+                  {
+                    title: "Regional rollout coordination",
+                    description:
+                      "Contributed to the coordination of the challenge and the mobilisation of various entities across the Middle East & Africa region."
+                  },
+                  {
+                    title: "Change management",
+                    description:
+                      "Supported employees during the transition from SquadEasy to United Heroes and helped them become familiar with the new platform."
+                  },
+                  {
+                    title: "Webinars and onboarding",
+                    description:
+                      "Coordinated informational and onboarding sessions to introduce the application's features, registration process and challenge mechanics."
+                  },
+                  {
+                    title: "Visual communication",
+                    description:
+                      "Designed posters and digital communication assets aligned with the visual identity and theme of Green Steps Mission."
+                  },
+                  {
+                    title: "Interactive content creation",
+                    description:
+                      "Developed themed quizzes combining awareness, environmental engagement and interactive challenge activities."
+                  },
+                  {
+                    title: "Performance monitoring",
+                    description:
+                      "Tracked KPIs, analysed participation and reviewed user feedback to assess the rollout of the new platform and identify opportunities for optimisation."
+                  }
+                ],
+
+                kpis: [
+                  {
+                    value: "2,380",
+                    label: "Registered platform users"
+                  },
+                  {
+                    value: "870",
+                    label: "Participants who joined a team"
+                  },
+                  {
+                    value: "94%",
+                    label: "Of respondents wanted another edition"
+                  },
+                  {
+                    value: "4/5",
+                    label: "Average challenge rating"
+                  }
+                ],
+
+                reflection:
+                  "The platform transition highlighted the importance of user support and a streamlined registration process. Despite a decline in overall participation, interactive content formats achieved higher engagement rates. These insights informed the preparation of the fifth edition."
+              },
+
+
+              /* 5TH EDITION */
+
+              {
+                id: "edition-05",
+                number: "05",
+                title: "MEA Moves Cup",
+                subtitle: "A football-inspired digital experience",
+                date: "5 – 28 June 2026",
+                platform: "United Heroes",
+
+                description:
+                  "Inspired by the Football World Cup, the fifth edition offered an immersive experience combining sport, culture and collective engagement. Through an eight-stage virtual journey, employees were invited to discover different countries while contributing to a shared goal. The team structure was also redesigned to simplify registration and strengthen cohesion within individual entities.",
+
+                objectives: [
+                  "Simplify the employee registration journey.",
+                  "Strengthen engagement through gamification.",
+                  "Develop a digital experience centred on sport and cultural diversity.",
+                  "Strengthen local engagement through a network of ambassadors.",
+                  "Foster cohesion across teams and entities."
+                ],
+
+                contributions: [
+                  {
+                    title: "Digital experience design",
+                    description:
+                      "Contributed to the development of a gamified challenge inspired by the Football World Cup, combining physical activity, cultural discovery and collective engagement."
+                  },
+                  {
+                    title: "Creative direction and visual communication",
+                    description:
+                      "Designed posters and digital assets aligned with the sporting theme and visual identity of the MEA Moves Cup."
+                  },
+                  {
+                    title: "International coordination",
+                    description:
+                      "Contributed to the coordination of teams and stakeholders involved in the regional rollout of the challenge."
+                  },
+                  {
+                    title: "Webinars and user support",
+                    description:
+                      "Presented the challenge mechanics and supported employees throughout their registration and participation journey on United Heroes."
+                  },
+                  {
+                    title: "Gamification and interactive content",
+                    description:
+                      "Developed quizzes related to football, cultural discovery and the different stages of the virtual journey."
+                  },
+                  {
+                    title: "Reporting and continuous improvement",
+                    description:
+                      "Monitored performance indicators and applied insights from previous editions to optimise the employee experience."
+                  }
+                ],
+
+                kpis: [
+                  {
+                    value: "3M",
+                    label: "Collective points target"
+                  },
+                  {
+                    value: "8",
+                    label: "Stages of the virtual journey"
+                  },
+                  {
+                    value: "24",
+                    label: "Challenge days"
+                  }
+                ],
+
+                reflection:
+                  "The design of this edition drew on lessons learned from previous challenges, particularly to improve the user journey, restructure teams and strengthen local employee engagement."
+              }
+
+            ]
+          },
+
+          role: {
+            title: "My role",
+            cards: [
+              {
+                title: "Project coordination",
+                description:
+                  "Contributed to the coordination of multiple challenge editions, monitored their rollout and maintained communication with stakeholders."
+              },
+              {
+                title: "Internal communication",
+                description:
+                  "Contributed to challenge communications to encourage registration and employee participation."
+              },
+              {
+                title: "Content creation",
+                description:
+                  "Designed communication materials to promote the challenge and support its implementation."
+              },
+              {
+                title: "Reporting and analysis",
+                description:
+                  "Monitored registrations, participation and performance indicators to assess employee engagement."
+              }
+            ]
+          },
+
+          result: {
+            title: "Results",
+            text:
+              "Deployed across a region of 10,000 employees, the MEA Moves Challenge brought together 2,380 participants around a collective health, wellbeing and employee engagement initiative."
+          },
+
+          kpis: {
+            title: "Key figures",
+            items: [
+              {
+                value: "10K+",
+                label: "Employees across the MEA region"
+              },
+              {
+                value: "2,380",
+                label: "MEA Moves Challenge participants"
+              }
+            ]
+          },
+
+          challenges: {
+            title: "Challenges",
+            items: [
+              {
+                problem:
+                  "Mobilising employees across different entities in the MEA region.",
+                solution:
+                  "Coordinating communication and distributing materials adapted to an international context."
+              },
+              {
+                problem:
+                  "Maintaining employee engagement throughout the challenge.",
+                solution:
+                  "Delivering ongoing communications and regularly monitoring participation indicators."
+              }
+            ]
+          },
+
+          reflection: {
+            title: "What I learned",
+            text:
+              "This project allowed me to develop my skills in international coordination, engaging communication and performance analysis, while deepening my understanding of employee engagement challenges."
+          }
+
+        }
       }
     },
 
+    
   /* 한국어 */
   kr: {
     meta: {
@@ -1420,7 +1765,6 @@ editions: {
     projectDetails: {
 
       "stellantis-internal-com": {
-
         hero: {
           eyebrow: "케이스 스터디",
           title: "Stellantis 사내 커뮤니케이션",
@@ -1529,6 +1873,349 @@ editions: {
             "이 경험을 통해 프로젝트 관리, 국제 협업, 사내 커뮤니케이션 및 대규모 디지털 이니셔티브 운영 역량을 강화했습니다."
         }
 
+      },
+
+      "mea-moves": {
+        hero: {
+          eyebrow: "케이스 스터디",
+          title: "MEA Moves Challenge",
+          subtitle: "임직원 참여 및 글로벌 프로젝트 조율",
+          intro:
+            "Stellantis 중동·아프리카 지역 임직원의 신체 활동, 웰빙 및 참여를 촉진하기 위한 스포츠 챌린지 프로젝트를 조율했습니다."
+        },
+
+        overview: {
+          client: "Stellantis",
+          role: "프로젝트 조율 및 사내 커뮤니케이션",
+          duration: "2025 – 2026",
+          region: "Middle East & Africa",
+          languages: [
+            "프랑스어",
+            "영어"
+          ],
+          tools: [
+            "Canva",
+            "PowerPoint",
+            "Microsoft Teams",
+            "Excel"
+          ]
+        },
+
+        context: {
+          title: "배경",
+          text:
+            "MEA Moves Challenge는 Stellantis 중동·아프리카 지역의 웰빙 프로그램의 일환으로, 임직원들이 보다 활동적인 생활 습관을 형성할 수 있도록 기획되었습니다. 여러 국가의 임직원이 함께 참여하는 글로벌 프로젝트를 통해 직장 내 건강과 웰빙을 증진하는 것을 목표로 합니다."
+        },
+
+        objectives: {
+          title: "프로젝트 목표",
+          items: [
+            "임직원의 신체 활동 증진",
+            "웰빙 프로그램에 대한 임직원 참여 확대",
+            "MEA 지역 내 다양한 조직의 참여 활성화",
+            "챌린지 참여 현황 및 성과 측정"
+          ]
+        },
+
+        editions: {
+          title: "챌린지 에디션",
+          intro:
+            "세 차례의 챌린지, 세 가지 경험. 지속적인 개선을 통해 글로벌 임직원의 참여를 확대해 나가는 프로젝트입니다.",
+
+          items: [
+
+            /* 제3회 챌린지 */
+
+            {
+              id: "edition-03",
+              number: "03",
+              title: "MEA Moves - Stronger Together",
+              subtitle: "함께하는 경험을 통한 건강한 생활 습관 형성",
+              date: "2025년 1월 27일 – 2월 24일",
+              platform: "SquadEasy",
+
+              description:
+                "이전 챌린지에서 높아진 임직원의 참여와 호응을 바탕으로, 제3회 MEA Moves는 4주간의 프로그램으로 확대되었으며 1,500명 이상의 참가자가 활발하게 참여했습니다. 주차별 테마, 인터랙티브 활동 및 창의적인 미션을 통해 건강한 생활 습관 형성을 장려하고, 임직원과 그들의 가족 및 지인들이 함께할 수 있는 경험을 제공했습니다. 참가자들은 세계 7대 불가사의를 테마로 한 가상 여정을 통해 총 500,000km를 함께 이동한다는 공동 목표에 도전했습니다.",
+
+              objectives: [
+                "규칙적인 신체 활동 장려",
+                "임직원 간의 유대감 및 팀워크 강화",
+                "웰빙 프로그램에 대한 참여 확대"
+              ],
+
+              contributions: [
+                {
+                  title: "프로젝트 운영 및 조율",
+                  description:
+                    "지역 단위 챌린지 운영 및 전개를 지원하고, 다양한 이해관계자와의 커뮤니케이션을 지속적으로 관리했습니다."
+                },
+                {
+                  title: "비주얼 커뮤니케이션",
+                  description:
+                    "챌린지를 홍보하고 임직원의 참여를 유도하기 위한 포스터와 디지털 홍보 자료를 제작했습니다."
+                },
+                {
+                  title: "참가자 안내 및 지원",
+                  description:
+                    "챌린지 소개, 참여 방법 및 운영 방식 안내를 위한 웨비나 기획과 운영에 참여했습니다."
+                },
+                {
+                  title: "임직원 참여 활성화",
+                  description:
+                    "챌린지 기간 동안 임직원의 지속적인 참여를 유도하기 위한 콘텐츠를 제작했습니다."
+                },
+                {
+                  title: "리포팅 및 성과 분석",
+                  description:
+                    "참여 지표를 모니터링하고 성과 및 임직원 피드백을 분석하여 향후 개선 방향을 도출했습니다."
+                }
+              ],
+
+              kpis: [
+                {
+                  value: "1,426",
+                  label: "팀에 소속된 참가자"
+                },
+                {
+                  value: "17%",
+                  label: "지역 전체 참여율"
+                },
+                {
+                  value: "90%",
+                  label: "팀워크가 향상되었다고 응답한 비율"
+                },
+                {
+                  value: "91%",
+                  label: "기분이 개선되었다고 응답한 비율"
+                }
+              ],
+
+              reflection:
+                "챌린지 성과와 임직원 피드백을 분석하여 새로운 기능에 대한 요구사항과 향후 챌린지의 개선 방향을 파악할 수 있었습니다."
+            },
+
+
+            /* 제4회 챌린지 */
+
+            {
+              id: "edition-04",
+              number: "04",
+              title: "Green Steps Mission",
+              subtitle: "신체 활동과 환경 보호 활동의 결합",
+              date: "2025년 10월 6일 – 11월 2일",
+              platform: "United Heroes",
+
+              description:
+                "제4회 MEA Moves는 새로운 디지털 플랫폼인 United Heroes로 전환하면서 프로그램 운영에 중요한 변화를 맞이했습니다. Green Steps Mission이라는 테마를 중심으로 신체 활동, 팀워크 및 환경 보호 활동을 결합하여 더욱 건강하고 지속 가능한 생활 습관을 형성할 수 있도록 기획되었습니다.",
+
+              objectives: [
+                "임직원의 새로운 애플리케이션 도입 및 적응 지원",
+                "인터랙티브 콘텐츠를 통한 참여 확대",
+                "개인의 웰빙과 공동의 환경 보호 활동 연계",
+                "지역 및 현지 조직의 원활한 챌린지 운영 지원"
+              ],
+
+              contributions: [
+                {
+                  title: "지역 단위 프로젝트 조율",
+                  description:
+                    "챌린지 운영을 조율하고 중동·아프리카 지역 내 다양한 조직의 참여를 활성화하는 데 기여했습니다."
+                },
+                {
+                  title: "변화 관리",
+                  description:
+                    "SquadEasy에서 United Heroes로 전환하는 과정에서 임직원들이 새로운 플랫폼에 원활하게 적응할 수 있도록 지원했습니다."
+                },
+                {
+                  title: "웨비나 및 온보딩",
+                  description:
+                    "애플리케이션의 주요 기능, 가입 절차 및 챌린지 참여 방법을 안내하기 위한 웨비나와 온보딩 세션을 조율했습니다."
+                },
+                {
+                  title: "비주얼 커뮤니케이션",
+                  description:
+                    "Green Steps Mission의 테마와 비주얼 아이덴티티에 맞춰 포스터 및 디지털 홍보 자료를 제작했습니다."
+                },
+                {
+                  title: "인터랙티브 콘텐츠 제작",
+                  description:
+                    "환경 보호에 대한 인식 제고와 임직원의 참여 활성화를 위한 테마별 퀴즈를 기획하고 제작했습니다."
+                },
+                {
+                  title: "성과 지표 관리",
+                  description:
+                    "KPI, 참여 현황 및 사용자 피드백을 분석하여 새로운 플랫폼의 도입 성과를 평가하고 개선 방향을 도출했습니다."
+                }
+              ],
+
+              kpis: [
+                {
+                  value: "2,380",
+                  label: "플랫폼 등록 사용자"
+                },
+                {
+                  value: "870",
+                  label: "팀에 소속된 참가자"
+                },
+                {
+                  value: "94%",
+                  label: "다음 챌린지 개최를 희망한 응답자 비율"
+                },
+                {
+                  value: "4/5",
+                  label: "챌린지 평균 평가 점수"
+                }
+              ],
+
+              reflection:
+                "플랫폼 전환을 통해 사용자 지원과 간편한 가입 절차의 중요성을 확인했습니다. 전체 참여율은 감소했지만 인터랙티브 콘텐츠에 대한 참여율은 향상되었습니다. 이러한 분석 결과는 제5회 챌린지를 준비하는 데 활용되었습니다."
+            },
+
+            /* 제5회 챌린지 */
+
+            {
+              id: "edition-05",
+              number: "05",
+              title: "MEA Moves Cup",
+              subtitle: "축구를 테마로 한 디지털 경험",
+              date: "2026년 6월 5일 – 6월 28일",
+              platform: "United Heroes",
+
+              description:
+                "축구 월드컵에서 영감을 받은 제5회 MEA Moves는 스포츠, 문화 및 공동의 참여를 결합한 몰입형 디지털 경험을 제공했습니다. 총 8단계로 구성된 가상 여정을 통해 임직원들은 다양한 국가의 문화를 경험하면서 공동 목표에 도전했습니다. 또한 가입 절차를 간소화하고 조직 내 팀워크를 강화하기 위해 팀 구성 방식도 새롭게 설계되었습니다.",
+
+              objectives: [
+                "임직원의 가입 절차 간소화",
+                "게이미피케이션을 통한 참여 확대",
+                "스포츠와 문화적 다양성을 결합한 디지털 경험 개발",
+                "앰배서더 네트워크를 통한 현지 참여 활성화",
+                "팀 및 조직 간의 유대감과 협업 강화"
+              ],
+
+              contributions: [
+                {
+                  title: "디지털 경험 기획",
+                  description:
+                    "축구 월드컵을 테마로 신체 활동, 문화 체험 및 공동의 참여를 결합한 게이미피케이션 기반 챌린지 기획에 참여했습니다."
+                },
+                {
+                  title: "크리에이티브 디렉션 및 비주얼 커뮤니케이션",
+                  description:
+                    "MEA Moves Cup의 스포츠 테마와 비주얼 아이덴티티에 맞춰 포스터 및 디지털 홍보 콘텐츠를 제작했습니다."
+                },
+                {
+                  title: "글로벌 프로젝트 조율",
+                  description:
+                    "지역 단위 챌린지 운영에 참여하는 팀과 다양한 이해관계자 간의 협업 및 업무 조율에 기여했습니다."
+                },
+                {
+                  title: "웨비나 및 사용자 지원",
+                  description:
+                    "챌린지 운영 방식을 안내하고 United Heroes 플랫폼에서 임직원들의 가입 및 참여 과정을 지원했습니다."
+                },
+                {
+                  title: "게이미피케이션 및 인터랙티브 콘텐츠",
+                  description:
+                    "축구, 다양한 국가의 문화 및 가상 여정의 각 단계와 관련된 퀴즈를 기획하고 제작했습니다."
+                },
+                {
+                  title: "리포팅 및 지속적인 개선",
+                  description:
+                    "성과 지표를 모니터링하고 이전 챌린지에서 얻은 인사이트를 활용하여 임직원의 참여 경험을 개선했습니다."
+                }
+              ],
+
+              kpis: [
+                {
+                  value: "3M",
+                  label: "공동 목표 포인트"
+                },
+                {
+                  value: "8",
+                  label: "가상 여정 단계"
+                },
+                {
+                  value: "24",
+                  label: "챌린지 진행 일수"
+                }
+              ],
+
+              reflection:
+                "이전 챌린지의 운영 경험과 피드백을 바탕으로 사용자 경험을 개선하고, 팀 구성 방식을 재설계하며, 현지 조직의 참여를 더욱 활성화할 수 있도록 기획했습니다."
+            }
+
+          ]
+        },
+
+        role: {
+          title: "담당 역할",
+          cards: [
+            {
+              title: "프로젝트 조율",
+              description:
+                "여러 차례의 챌린지 운영에 참여하며 프로젝트 진행 상황을 관리하고 이해관계자와의 커뮤니케이션을 조율했습니다."
+            },
+            {
+              title: "사내 커뮤니케이션",
+              description:
+                "챌린지 홍보 및 임직원의 가입과 참여를 유도하기 위한 사내 커뮤니케이션 활동에 기여했습니다."
+            },
+            {
+              title: "콘텐츠 제작",
+              description:
+                "챌린지 홍보와 원활한 운영을 지원하기 위한 다양한 커뮤니케이션 자료를 제작했습니다."
+            },
+            {
+              title: "리포팅 및 성과 분석",
+              description:
+                "가입 현황, 참여율 및 주요 성과 지표를 모니터링하여 임직원의 참여 수준을 평가했습니다."
+            }
+          ]
+        },
+
+        result: {
+          title: "프로젝트 성과",
+          text:
+            "약 10,000명의 임직원이 근무하는 중동·아프리카 지역에서 진행된 MEA Moves Challenge는 건강, 웰빙 및 임직원 참여를 중심으로 2,380명의 참가자를 모았습니다."
+        },
+
+        kpis: {
+          title: "주요 성과 지표",
+          items: [
+            {
+              value: "10K+",
+              label: "MEA 지역 임직원"
+            },
+            {
+              value: "2,380",
+              label: "MEA Moves 챌린지 참가자"
+            }
+          ]
+        },
+
+        challenges: {
+          title: "주요 과제",
+          items: [
+            {
+              problem:
+                "MEA 지역 내 다양한 조직에 소속된 임직원의 참여를 유도하는 것.",
+              solution:
+                "커뮤니케이션 활동을 조율하고 글로벌 환경에 적합한 홍보 자료를 제작 및 배포했습니다."
+            },
+            {
+              problem:
+                "챌린지 기간 동안 임직원의 지속적인 참여를 유지하는 것.",
+              solution:
+                "지속적인 커뮤니케이션 활동과 정기적인 참여 지표 모니터링을 통해 임직원의 참여를 지원했습니다."
+            }
+          ]
+        },
+
+        reflection: {
+          title: "배운 점",
+          text:
+            "이 프로젝트를 통해 글로벌 프로젝트 조율, 임직원의 참여를 이끌어내는 커뮤니케이션 및 성과 분석 역량을 강화했습니다. 또한 임직원 참여와 관련된 다양한 과제에 대한 이해를 더욱 깊이 있게 발전시킬 수 있었습니다."
+        }
       }
 
     }
